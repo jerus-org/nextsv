@@ -7,6 +7,20 @@ db-urls = ["https://github.com/rustsec/advisory-db"]
 unmaintained = "all"
 yanked = "warn"
 ignore = [
+    # RUSTSEC-2026-0543: chrono is unmaintained (informational, not a
+    # vulnerability). No patched release exists. It reaches the tree only
+    # through the workspace's test-utils crate, a dev-dependency used by the
+    # tests, so it is not in the shipped binary. See
+    # https://rustsec.org/advisories/RUSTSEC-2026-0543. Remove when test-utils
+    # no longer depends on chrono.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; dev-dependency only, via test-utils" },
+
+    # RUSTSEC-2026-0542: humantime is unmaintained (informational). Reaches the
+    # tree only through trycmd, a dev-dependency used by the CLI tests, so it
+    # is not in the shipped binary. See
+    # https://rustsec.org/advisories/RUSTSEC-2026-0542. Remove when trycmd
+    # stops using it.
+    { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained; dev-dependency only, via trycmd" },
 ]
 
 [licenses]
