@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - chore-baseline audit and bump toolkit to 8.1.1(pr [#551])
+- chore-add verify-signatures policy(pr [#553])
 
 ### Fixed
 
@@ -1668,6 +1669,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#539]: https://github.com/jerus-org/nextsv/pull/539
 [#541]: https://github.com/jerus-org/nextsv/pull/541
 [#551]: https://github.com/jerus-org/nextsv/pull/551
+[#553]: https://github.com/jerus-org/nextsv/pull/553
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
