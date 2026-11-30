@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#541])
 - deps: update github/codeql-action action to v4.39.5(pr [#542])
 - deps: update rust crate clap to 4.6.10(pr [#543])
+- deps: update rust crate env_logger to 0.11.12(pr [#544])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1674,6 +1675,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#553]: https://github.com/jerus-org/nextsv/pull/553
 [#542]: https://github.com/jerus-org/nextsv/pull/542
 [#543]: https://github.com/jerus-org/nextsv/pull/543
+[#544]: https://github.com/jerus-org/nextsv/pull/544
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
