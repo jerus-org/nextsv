@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - deps: lock file maintenance(pr [#541])
+- deps: update github/codeql-action action to v4.39.5(pr [#542])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1670,6 +1671,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#541]: https://github.com/jerus-org/nextsv/pull/541
 [#551]: https://github.com/jerus-org/nextsv/pull/551
 [#553]: https://github.com/jerus-org/nextsv/pull/553
+[#542]: https://github.com/jerus-org/nextsv/pull/542
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
