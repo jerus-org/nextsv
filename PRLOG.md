@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- chore-baseline audit and bump toolkit to 8.1.1(pr [#551])
+
 ### Fixed
 
 - deps: lock file maintenance(pr [#541])
@@ -1663,6 +1667,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#538]: https://github.com/jerus-org/nextsv/pull/538
 [#539]: https://github.com/jerus-org/nextsv/pull/539
 [#541]: https://github.com/jerus-org/nextsv/pull/541
+[#551]: https://github.com/jerus-org/nextsv/pull/551
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
