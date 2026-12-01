@@ -1,11 +1,11 @@
 #!/bin/bash
 set -exo pipefail
 
-# Release hook for pcu crate - generates CHANGELOG.md
+# Release hook for nextsv crate - generates CHANGELOG.md
 # Called by cargo release via pre-release-hook
 
 NAME="CHANGELOG.md"
-PACKAGE="pcu"
+PACKAGE="nextsv"
 REPO_DIR="../.."
 
 # NEW_VERSION is set by cargo release
