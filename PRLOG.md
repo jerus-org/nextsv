@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate log to 0.4.35(pr [#545])
 - deps: update rust crate regex to 1.13.2(pr [#546])
 - release-hook.sh incorrect package(pr [#557])
+- deps: update rust crate uuid to 1.29.3(pr [#547])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1686,6 +1687,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#546]: https://github.com/jerus-org/nextsv/pull/546
 [#556]: https://github.com/jerus-org/nextsv/pull/556
 [#557]: https://github.com/jerus-org/nextsv/pull/557
+[#547]: https://github.com/jerus-org/nextsv/pull/547
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
