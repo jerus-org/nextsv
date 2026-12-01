@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - chore-baseline audit and bump toolkit to 8.1.1(pr [#551])
 - chore-add verify-signatures policy(pr [#553])
+- docs-add CLAUDE.md for agent sessions(pr [#554])
 
 ### Fixed
 
@@ -1678,6 +1679,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#543]: https://github.com/jerus-org/nextsv/pull/543
 [#544]: https://github.com/jerus-org/nextsv/pull/544
 [#545]: https://github.com/jerus-org/nextsv/pull/545
+[#554]: https://github.com/jerus-org/nextsv/pull/554
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
