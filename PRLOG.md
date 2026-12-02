@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate uuid to 1.29.3(pr [#547])
 - deps: update ossf/scorecard-action action to v2.6.0(pr [#549])
 - deps: update rust crate rstest to 0.29.1(pr [#550])
+- deps: lock file maintenance(pr [#552])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1694,6 +1695,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#549]: https://github.com/jerus-org/nextsv/pull/549
 [#558]: https://github.com/jerus-org/nextsv/pull/558
 [#550]: https://github.com/jerus-org/nextsv/pull/550
+[#552]: https://github.com/jerus-org/nextsv/pull/552
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
