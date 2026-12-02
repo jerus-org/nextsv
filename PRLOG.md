@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore-add verify-signatures policy(pr [#553])
 - docs-add CLAUDE.md for agent sessions(pr [#554])
 - chore-Update SECUIRTY.md(pr [#556])
+- chore-turn on the verify-signatures hard stop(pr [#558])
 
 ### Fixed
 
@@ -1690,6 +1691,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#557]: https://github.com/jerus-org/nextsv/pull/557
 [#547]: https://github.com/jerus-org/nextsv/pull/547
 [#549]: https://github.com/jerus-org/nextsv/pull/549
+[#558]: https://github.com/jerus-org/nextsv/pull/558
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
