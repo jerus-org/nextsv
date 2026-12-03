@@ -72,16 +72,22 @@ pub fn find_last_commit(repo: &'_ Repository) -> Result<Commit<'_>, git2::Error>
 /// Print the commit id, author, date and message.
 #[allow(dead_code)]
 pub(crate) fn display_commit(commit: &Commit) {
-    let timestamp = commit.time().seconds();
-    let tm = chrono::DateTime::from_timestamp(timestamp, 0).unwrap();
-    // let tm = time::at(time::Timespec::new(timestamp, 0));
     println!(
         "commit {}\nAuthor: {}\nDate:   {}\n\n    {}",
         commit.id(),
         commit.author(),
-        tm.to_rfc2822(),
+        commit_date(commit.time().seconds()),
         commit.message().unwrap_or("no commit message")
     );
+}
+
+/// Format seconds since the Unix epoch as an RFC 2822 date in UTC.
+fn commit_date(seconds: i64) -> String {
+    jiff::Timestamp::from_second(seconds)
+        .unwrap()
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
+        .strftime("%a, %-d %b %Y %H:%M:%S %z")
+        .to_string()
 }
 
 /// Add a file to the index and commit the change.
@@ -161,4 +167,21 @@ pub fn update_file_and_commit(
     display_commit(&commit);
 
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::commit_date;
+
+    #[test]
+    fn commit_date_is_rfc2822_in_utc() {
+        for (seconds, expected) in [
+            (0, "Thu, 1 Jan 1970 00:00:00 +0000"),
+            (951_782_400, "Tue, 29 Feb 2000 00:00:00 +0000"),
+            (1_700_000_000, "Tue, 14 Nov 2023 22:13:20 +0000"),
+            (-1, "Wed, 31 Dec 1969 23:59:59 +0000"),
+        ] {
+            assert_eq!(commit_date(seconds), expected, "{seconds}");
+        }
+    }
 }
