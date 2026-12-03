@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore-Update SECUIRTY.md(pr [#556])
 - chore-turn on the verify-signatures hard stop(pr [#558])
 - docs-say the environment attaches the rules(pr [#559])
+- refactor-use jiff not chrono in test-utils(pr [#560])
 
 ### Fixed
 
@@ -1700,6 +1701,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#552]: https://github.com/jerus-org/nextsv/pull/552
 [#559]: https://github.com/jerus-org/nextsv/pull/559
 [#561]: https://github.com/jerus-org/nextsv/pull/561
+[#560]: https://github.com/jerus-org/nextsv/pull/560
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
