@@ -326,7 +326,7 @@ mod test {
     use rstest::rstest;
     // use test_log::test;
 
-    use crate::calculator::{bump::Bump, NextVersion, Route};
+    use crate::calculator::{bump::Bump, route::Digit, ChangeBump, NextVersion, Route};
     use crate::test_utils;
     use crate::test_utils::*;
     use crate::version::PreRelease;
@@ -359,7 +359,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 0, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, false);
 
-        let bump = Bump::calculate(&Route::NonProd, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Minor), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!(expected_bump, bump.to_string().as_str());
@@ -383,7 +383,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 0, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, true);
 
-        let bump = Bump::calculate(&Route::NonProd, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Minor), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!("minor", bump.to_string().as_str());
@@ -410,7 +410,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 1, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, false);
 
-        let bump = Bump::calculate(&Route::Prod, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Major), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!(expected_bump, bump.to_string().as_str());
@@ -453,11 +453,84 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 1, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, true);
 
-        let bump = Bump::calculate(&Route::Prod, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Major), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!("major", bump.to_string().as_str());
         assert_eq!("2.0.0", next_version.version_number());
+    }
+
+    fn breaking_commits() -> crate::calculator::ConventionalCommits {
+        let mut conventional = test_utils::gen_conventional_commit(ConventionalType::Fix, true);
+        conventional.top_type = crate::calculator::top_type::TopType::Breaking;
+        conventional
+    }
+
+    #[rstest]
+    #[case::released(1, 7, 9, "major", "2.0.0")]
+    #[case::minor_nonzero(0, 7, 9, "minor", "0.8.0")]
+    #[case::minor_nonzero_patch_zero(0, 7, 0, "minor", "0.8.0")]
+    #[case::minor_zero_patch_nonzero(0, 0, 9, "patch", "0.0.10")]
+    #[case::all_zero(0, 0, 0, "patch", "0.0.1")]
+    fn breaking_change_bumps_first_non_zero_digit(
+        #[values(
+            "feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "chore", "ci",
+            "revert"
+        )]
+        commit: ConventionalType,
+        #[case] major: u32,
+        #[case] minor: u32,
+        #[case] patch: u32,
+        #[case] expected_bump: &str,
+        #[case] expected_version: &str,
+    ) {
+        let current_version = test_utils::gen_current_version("v", major, minor, patch, None, None);
+        let conventional = test_utils::gen_conventional_commit(commit, true);
+
+        let route = Route::calculate(&current_version.semantic_version);
+        let bump = Bump::calculate(&route, &conventional);
+        let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
+
+        assert_eq!(expected_bump, bump.to_string().as_str());
+        assert_eq!(expected_version, next_version.version_number());
+    }
+
+    #[rstest]
+    #[case::released(1, 7, 9, ChangeBump::Major)]
+    #[case::minor_nonzero(0, 7, 9, ChangeBump::Minor)]
+    #[case::minor_zero(0, 0, 9, ChangeBump::Patch)]
+    fn breaking_change_bump_level_is_first_non_zero_digit(
+        #[case] major: u32,
+        #[case] minor: u32,
+        #[case] patch: u32,
+        #[case] expected: ChangeBump,
+    ) {
+        let current_version = test_utils::gen_current_version("v", major, minor, patch, None, None);
+        let conventional = breaking_commits();
+
+        let change_bump = ChangeBump::calculate(&current_version.semantic_version, &conventional);
+
+        assert_eq!(expected, change_bump);
+    }
+
+    #[rstest]
+    #[case::released(1, 7, 9, "2.0.0-alpha.1")]
+    #[case::minor_nonzero(0, 7, 9, "0.8.0-alpha.1")]
+    #[case::minor_zero(0, 0, 9, "0.0.10-alpha.1")]
+    fn breaking_change_first_pre_release_bumps_first_non_zero_digit(
+        #[case] major: u32,
+        #[case] minor: u32,
+        #[case] patch: u32,
+        #[case] expected_version: &str,
+    ) {
+        let current_version = test_utils::gen_current_version("v", major, minor, patch, None, None);
+        let conventional = breaking_commits();
+        let change_bump = ChangeBump::calculate(&current_version.semantic_version, &conventional);
+
+        let (next_version, _) =
+            NextVersion::calculate(&current_version, Bump::Alpha, Some(&change_bump));
+
+        assert_eq!(expected_version, next_version.version_number());
     }
 
     #[test]
