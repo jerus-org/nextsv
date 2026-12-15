@@ -22,8 +22,13 @@ impl ChangeBump {
             TopType::None => ChangeBump::None,
         };
 
+        // A breaking change bumps the first non-zero digit.
         if version.major == 0 && ChangeBump::Major == change_bump {
-            change_bump = ChangeBump::Minor;
+            change_bump = if version.minor == 0 {
+                ChangeBump::Patch
+            } else {
+                ChangeBump::Minor
+            };
         };
 
         change_bump

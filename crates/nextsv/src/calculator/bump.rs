@@ -110,11 +110,16 @@ impl Bump {
 
         log::debug!("Starting calculation with bump level of {bump}");
         match route {
-            Route::NonProd => {
+            Route::Initial | Route::NonProd => {
                 bump = if conventional.breaking {
                     // Breaking change found in commits
                     log::info!("Non production breaking change found.");
-                    Bump::Minor
+                    // A breaking change bumps the first non-zero digit.
+                    if Route::NonProd == *route {
+                        Bump::Minor
+                    } else {
+                        Bump::Patch
+                    }
                 } else {
                     log::debug!(
                         "{} conventional commit(s) found requiring increment of patch number",
@@ -235,6 +240,7 @@ mod test {
     #[rstest]
     fn test_calculate(
         #[values(
+            Route::Initial,
             Route::NonProd,
             Route::PreRelease(PreReleaseType::Alpha),
             Route::PreRelease(PreReleaseType::Beta),
@@ -250,6 +256,13 @@ mod test {
         let test = Bump::calculate(&route, &conventional);
 
         let expected = match route {
+            Route::Initial => match conventional.top_type {
+                TopType::Other => Bump::Patch,
+                TopType::Fix => Bump::Patch,
+                TopType::Feature => Bump::Patch,
+                TopType::Breaking => Bump::Patch,
+                TopType::None => Bump::None,
+            },
             Route::NonProd => match conventional.top_type {
                 TopType::Other => Bump::Patch,
                 TopType::Fix => Bump::Patch,

@@ -5,6 +5,9 @@ use crate::version::PreReleaseType;
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Default)]
 pub(crate) enum Route {
+    /// Major and minor are both zero: a breaking change bumps the patch number.
+    Initial,
+    /// Major is zero and minor is not: a breaking change bumps the minor number.
     NonProd,
     PreRelease(PreReleaseType),
     #[default]
@@ -17,6 +20,9 @@ impl Route {
             return Route::PreRelease(pre_release.pre_type.clone());
         };
         if 0 == version.major {
+            if 0 == version.minor {
+                return Route::Initial;
+            }
             return Route::NonProd;
         };
         Route::Prod
@@ -27,6 +33,7 @@ impl fmt::Display for Route {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Route::PreRelease(pre_type) => write!(f, "{pre_type} pre release"),
+            Route::Initial => write!(f, "initial development"),
             Route::NonProd => write!(f, "non production"),
             Route::Prod => write!(f, "production"),
         }
@@ -43,6 +50,7 @@ mod test {
 
     #[rstest]
     #[case::pre_release(Route::PreRelease(PreReleaseType::Alpha), "Alpha pre release")]
+    #[case::initial(Route::Initial, "initial development")]
     #[case::non_production(Route::NonProd, "non production")]
     #[case::production(Route::Prod, "production")]
     fn display_value(#[case] test: Route, #[case] expected: &str) {
@@ -50,6 +58,7 @@ mod test {
     }
 
     #[rstest]
+    #[case::initial("0", "0", "9", "", Route::Initial)]
     #[case::non_production("0", "7", "9", "", Route::NonProd)]
     #[case::pre_release("1", "0", "0", "alpha.1", Route::PreRelease(PreReleaseType::Alpha))]
     #[case::production("1", "0", "5", "", Route::Prod)]
