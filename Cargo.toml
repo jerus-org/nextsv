@@ -25,7 +25,7 @@ map-macro = "0.3.0"
 rstest = "0.29.1"
 snapbox = { version = "1.2.2", features = ["cmd"] }
 trycmd = "1.2.1"
-autocfg = "1.5.1"
+autocfg = "1.5.2"
 
 [workspace.lints.clippy]
 uninlined_format_args = "allow"
