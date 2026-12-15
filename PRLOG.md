@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs-say the environment attaches the rules(pr [#559])
 - refactor-use jiff not chrono in test-utils(pr [#560])
 - refactor-remove unused Route default(pr [#567])
+- ci-verify the declared MSRV(pr [#573])
 
 ### Fixed
 
@@ -1708,6 +1709,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#566]: https://github.com/jerus-org/nextsv/pull/566
 [#567]: https://github.com/jerus-org/nextsv/pull/567
 [#572]: https://github.com/jerus-org/nextsv/pull/572
+[#573]: https://github.com/jerus-org/nextsv/pull/573
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
