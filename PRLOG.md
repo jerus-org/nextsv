@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#552])
 - deps: bump pin-project-lite to 0.2.19(pr [#561])
 - bump first non-zero digit on breaking change(pr [#566])
+- raise rust-version to 1.88(pr [#572])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1706,6 +1707,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#560]: https://github.com/jerus-org/nextsv/pull/560
 [#566]: https://github.com/jerus-org/nextsv/pull/566
 [#567]: https://github.com/jerus-org/nextsv/pull/567
+[#572]: https://github.com/jerus-org/nextsv/pull/572
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
