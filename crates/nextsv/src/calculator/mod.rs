@@ -326,7 +326,7 @@ mod test {
     use rstest::rstest;
     // use test_log::test;
 
-    use crate::calculator::{bump::Bump, ChangeBump, NextVersion, Route};
+    use crate::calculator::{bump::Bump, route::Digit, ChangeBump, NextVersion, Route};
     use crate::test_utils;
     use crate::test_utils::*;
     use crate::version::PreRelease;
@@ -359,7 +359,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 0, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, false);
 
-        let bump = Bump::calculate(&Route::NonProd, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Minor), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!(expected_bump, bump.to_string().as_str());
@@ -383,7 +383,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 0, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, true);
 
-        let bump = Bump::calculate(&Route::NonProd, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Minor), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!("minor", bump.to_string().as_str());
@@ -410,7 +410,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 1, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, false);
 
-        let bump = Bump::calculate(&Route::Prod, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Major), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!(expected_bump, bump.to_string().as_str());
@@ -453,7 +453,7 @@ mod test {
         let current_version = test_utils::gen_current_version("v", 1, 7, 9, None, None);
         let conventional = test_utils::gen_conventional_commit(commit, true);
 
-        let bump = Bump::calculate(&Route::Prod, &conventional);
+        let bump = Bump::calculate(&Route::Release(Digit::Major), &conventional);
         let (next_version, bump) = NextVersion::calculate(&current_version, bump, None);
 
         assert_eq!("major", bump.to_string().as_str());

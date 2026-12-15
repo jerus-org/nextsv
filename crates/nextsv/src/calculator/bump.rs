@@ -2,7 +2,7 @@ use std::fmt;
 
 use crate::{version::PreReleaseType, ForceBump};
 
-use super::{ConventionalCommits, Route};
+use super::{route::Digit, ConventionalCommits, Route};
 
 /// Bump at which the next increment will be made
 ///
@@ -63,6 +63,16 @@ impl From<ForceBump> for Bump {
     }
 }
 
+impl From<Digit> for Bump {
+    fn from(digit: Digit) -> Self {
+        match digit {
+            Digit::Major => Bump::Major,
+            Digit::Minor => Bump::Minor,
+            Digit::Patch => Bump::Patch,
+        }
+    }
+}
+
 impl From<PreReleaseType> for Bump {
     fn from(pre_release_type: PreReleaseType) -> Self {
         match pre_release_type {
@@ -110,46 +120,29 @@ impl Bump {
 
         log::debug!("Starting calculation with bump level of {bump}");
         match route {
-            Route::Initial | Route::NonProd => {
-                bump = if conventional.breaking {
-                    // Breaking change found in commits
-                    log::info!("Non production breaking change found.");
-                    // A breaking change bumps the first non-zero digit.
-                    if Route::NonProd == *route {
-                        Bump::Minor
-                    } else {
-                        Bump::Patch
-                    }
-                } else {
-                    log::debug!(
-                        "{} conventional commit(s) found requiring increment of patch number",
-                        conventional.counts.values().sum::<u32>()
-                    );
-                    Bump::Patch
-                };
-            }
             Route::PreRelease(pre_type) => {
                 log::debug!("Calculating the pre-release version change bump");
                 bump = pre_type.clone().into();
             }
-            Route::Prod => {
-                log::debug!("Calculating the prod version change bump");
-                bump = if conventional.breaking {
+            Route::Release(digit) => {
+                log::debug!("Calculating the release version change bump for `{route}`");
+                let digit = if conventional.breaking {
                     log::debug!("breaking change found");
-                    Bump::Major
+                    *digit
                 } else if 0 < *conventional.counts.get("feat").unwrap_or(&0_u32) {
                     log::debug!(
-                        "{} feature commit(s) found requiring increment of minor number",
+                        "{} feature commit(s) found",
                         conventional.counts.get("feat").unwrap_or(&0_u32)
                     );
-                    Bump::Minor
+                    digit.feature()
                 } else {
                     log::debug!(
                         "{} conventional commit(s) found requiring increment of patch number",
                         conventional.counts.values().sum::<u32>()
                     );
-                    Bump::Patch
+                    Digit::Patch
                 };
+                bump = digit.into();
             }
         };
         bump
@@ -161,7 +154,7 @@ mod test {
     use map_macro::hash_map;
 
     use crate::{
-        calculator::{top_type::TopType, ConventionalCommits, Route},
+        calculator::{route::Digit, top_type::TopType, ConventionalCommits, Route},
         version::PreReleaseType,
         ForceBump,
     };
@@ -240,13 +233,13 @@ mod test {
     #[rstest]
     fn test_calculate(
         #[values(
-            Route::Initial,
-            Route::NonProd,
+            Route::Release(Digit::Patch),
+            Route::Release(Digit::Minor),
             Route::PreRelease(PreReleaseType::Alpha),
             Route::PreRelease(PreReleaseType::Beta),
             Route::PreRelease(PreReleaseType::Rc),
             Route::PreRelease(PreReleaseType::Custom),
-            Route::Prod
+            Route::Release(Digit::Major)
         )]
         route: Route,
         #[values(other(), fix(), feature(), breaking())] conventional: ConventionalCommits,
@@ -256,14 +249,14 @@ mod test {
         let test = Bump::calculate(&route, &conventional);
 
         let expected = match route {
-            Route::Initial => match conventional.top_type {
+            Route::Release(Digit::Patch) => match conventional.top_type {
                 TopType::Other => Bump::Patch,
                 TopType::Fix => Bump::Patch,
                 TopType::Feature => Bump::Patch,
                 TopType::Breaking => Bump::Patch,
                 TopType::None => Bump::None,
             },
-            Route::NonProd => match conventional.top_type {
+            Route::Release(Digit::Minor) => match conventional.top_type {
                 TopType::Other => Bump::Patch,
                 TopType::Fix => Bump::Patch,
                 TopType::Feature => Bump::Patch,
@@ -277,7 +270,7 @@ mod test {
                 TopType::Breaking => pre_type.into(),
                 TopType::None => Bump::None,
             },
-            Route::Prod => match conventional.top_type {
+            Route::Release(Digit::Major) => match conventional.top_type {
                 TopType::Other => Bump::Patch,
                 TopType::Fix => Bump::Patch,
                 TopType::Feature => Bump::Minor,
