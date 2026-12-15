@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - bump first non-zero digit on breaking change(pr [#566])
 - raise rust-version to 1.88(pr [#572])
 - deps: lock file maintenance(pr [#562])
+- deps: update github/codeql-action action to v4.39.7(pr [#568])
 
 ## [0.9.11] - 2026-10-25
 
@@ -1712,6 +1713,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#572]: https://github.com/jerus-org/nextsv/pull/572
 [#573]: https://github.com/jerus-org/nextsv/pull/573
 [#562]: https://github.com/jerus-org/nextsv/pull/562
+[#568]: https://github.com/jerus-org/nextsv/pull/568
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
