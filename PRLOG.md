@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore-turn on the verify-signatures hard stop(pr [#558])
 - docs-say the environment attaches the rules(pr [#559])
 - refactor-use jiff not chrono in test-utils(pr [#560])
+- refactor-remove unused Route default(pr [#567])
 
 ### Fixed
 
@@ -1704,6 +1705,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#561]: https://github.com/jerus-org/nextsv/pull/561
 [#560]: https://github.com/jerus-org/nextsv/pull/560
 [#566]: https://github.com/jerus-org/nextsv/pull/566
+[#567]: https://github.com/jerus-org/nextsv/pull/567
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.11...HEAD
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
