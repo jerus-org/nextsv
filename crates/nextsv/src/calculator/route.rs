@@ -4,9 +4,8 @@ use super::super::version::Semantic;
 use crate::version::PreReleaseType;
 
 /// The version digit a breaking change increments: the first non-zero one.
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Default)]
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
 pub(crate) enum Digit {
-    #[default]
     Major,
     Minor,
     Patch,
@@ -27,12 +26,6 @@ pub(crate) enum Route {
     PreRelease(PreReleaseType),
     /// A release version, with the digit that a breaking change increments.
     Release(Digit),
-}
-
-impl Default for Route {
-    fn default() -> Self {
-        Route::Release(Digit::default())
-    }
 }
 
 impl Route {
