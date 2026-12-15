@@ -49,6 +49,10 @@ workflows:
           clippy_report: true
       - toolkit/common_tests:
           min_rust_version: << pipeline.parameters.min_rust_version >>
+      # Builds against the declared rust-version, not the rolling image's
+      # nearest toolchain, so a dependency that raises the real floor fails.
+      - toolkit/msrv_verify:
+          manifest_path: crates/nextsv/Cargo.toml
       # security audit only: runs on forked PRs (no secrets exposure) and main
       - toolkit/security:
           name: security audit only
