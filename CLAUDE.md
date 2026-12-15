@@ -75,8 +75,8 @@ Regenerate the CLI snapshots after an intentional CLI change:
 
 ## Repository-specific rules
 
-- Edition 2021. `rust-version` is 1.87: keep it in step with `min_rust_version`
-  in `.circleci/config.yml` and the `Rust 1.87+` README badge.
+- Edition 2021. `rust-version` is 1.88: keep it in step with `min_rust_version`
+  in `.circleci/config.yml` and the `Rust 1.88+` README badge.
 - Tag prefix: crate `nextsv-v<VERSION>`.
 - There is no `rustfmt-nightly.toml`; the format check is the stable one.
 
