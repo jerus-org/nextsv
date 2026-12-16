@@ -1,6 +1,6 @@
 [package]
 name = "nextsv"
-version = "0.19.39"
+version = "0.19.40"
 edition.workspace = true
 authors = ["jerusdp <jrussell@jerus.ie>"]
 rust-version.workspace = true
@@ -64,4 +64,4 @@ bin-dir = "{ bin }{ binary-ext }"
 # See docs/RELEASING.md.
 [package.metadata.binstall.signing]
 algorithm = "minisign"
-pubkey = "RWRQ7MobC74k10p7+XpqBBfvi3BWw1pcg67yIu7Klc4/cUh3UnL1Yl8q"
+pubkey = "RWRWALQpsT23QyOh3WdMVnFd9abZdEzgM0+0Lartw1g3a0/y4MplnQLM"
