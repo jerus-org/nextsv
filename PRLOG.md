@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - deps: update rust crate git2 to 0.22.0 [security](pr [#574])
+- deps: update dependency toolkit to v8.1.3(pr [#575])
 
 ## [0.9.12] - 2026-12-16
 
@@ -1727,6 +1728,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#570]: https://github.com/jerus-org/nextsv/pull/570
 [#571]: https://github.com/jerus-org/nextsv/pull/571
 [#574]: https://github.com/jerus-org/nextsv/pull/574
+[#575]: https://github.com/jerus-org/nextsv/pull/575
 [Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.12...HEAD
 [0.9.12]: https://github.com/jerus-org/nextsv/compare/v0.9.11...v0.9.12
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
