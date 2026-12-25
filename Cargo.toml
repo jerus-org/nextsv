@@ -19,7 +19,7 @@ git2 = "0.22.0"
 log = "0.4.35"
 proc-exit = "2.0.2"
 regex = "1.13.2"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 
 map-macro = "0.3.0"
 rstest = "0.29.1"
