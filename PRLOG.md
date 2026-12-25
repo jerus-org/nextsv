@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- deps: update rust crate git2 to 0.22.0 [security](pr [#574])
+
 ## [0.9.12] - 2026-12-16
 
 ### Changed
@@ -1720,6 +1726,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#569]: https://github.com/jerus-org/nextsv/pull/569
 [#570]: https://github.com/jerus-org/nextsv/pull/570
 [#571]: https://github.com/jerus-org/nextsv/pull/571
+[#574]: https://github.com/jerus-org/nextsv/pull/574
+[Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.12...HEAD
 [0.9.12]: https://github.com/jerus-org/nextsv/compare/v0.9.11...v0.9.12
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/jerus-org/nextsv/compare/v0.9.9...v0.9.10
