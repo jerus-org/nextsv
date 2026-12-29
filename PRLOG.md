@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- deps: lock file maintenance(pr [#578])
+
 ## [0.9.13] - 2026-12-28
 
 ### Fixed
@@ -1733,6 +1739,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#575]: https://github.com/jerus-org/nextsv/pull/575
 [#576]: https://github.com/jerus-org/nextsv/pull/576
 [#577]: https://github.com/jerus-org/nextsv/pull/577
+[#578]: https://github.com/jerus-org/nextsv/pull/578
+[Unreleased]: https://github.com/jerus-org/nextsv/compare/v0.9.13...HEAD
 [0.9.13]: https://github.com/jerus-org/nextsv/compare/v0.9.12...v0.9.13
 [0.9.12]: https://github.com/jerus-org/nextsv/compare/v0.9.11...v0.9.12
 [0.9.11]: https://github.com/jerus-org/nextsv/compare/v0.9.10...v0.9.11
